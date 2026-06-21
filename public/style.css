@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600&display=swap');
+
+:root {
+    --primary-red: #8b0000;
+    --board-bg: #fdf5e6;
+    --text-dark: #3a0000;
+    --highlight: #ff1e3c;
+}
+
+body {
+    margin: 0; padding: 0; background-color: #0a0002; color: white;
+    font-family: 'Montserrat', sans-serif; overflow-x: hidden;
+    padding-bottom: 120px; /* Space for sticky footer */
+}
+
+.bg-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #4a0008 0%, #0a0002 100%); z-index: -1;
+}
+
+.container {
+    width: 95%; max-width: 500px; margin: 0 auto; padding: 10px 0;
+    display: flex; flex-direction: column; align-items: center;
+}
+
+header { text-align: center; margin-bottom: 15px; }
+.glow-text { font-family: 'Cinzel', serif; font-size: 2.2rem; color: var(--highlight); text-shadow: 0 0 10px var(--highlight); margin: 0; }
+.subtitle { color: #d4af37; font-style: italic; font-size: 0.9rem; margin-top: 5px;}
+
+.scoreboard { display: flex; width: 100%; justify-content: space-between; gap: 10px; margin-bottom: 15px; }
+.player { flex: 1; padding: 8px; border: 1px solid var(--primary-red); border-radius: 8px; text-align: center; transition: 0.3s; background: rgba(0,0,0,0.5);}
+.player h3 { margin: 0; font-size: 1rem;}
+.active-player { border-color: var(--highlight); box-shadow: 0 0 10px rgba(255, 30, 60, 0.5); }
+
+.special-zones-container { display: flex; gap: 10px; margin-bottom: 15px; width: 100%; }
+.special-zone {
+    flex: 1; background: #110002; border: 1px solid var(--highlight); border-radius: 8px;
+    padding: 10px; text-align: center; box-shadow: 0 0 10px rgba(255,30,60,0.2);
+}
+.zone-icon { font-size: 1.5rem; display: block; margin-bottom: 3px; }
+.special-zone strong { color: #d4af37; font-family: 'Cinzel', serif; font-size: 0.8rem; display: block; margin-bottom: 3px;}
+.special-zone p { margin: 0; font-size: 0.65rem; color: #ccc; line-height: 1.2; }
+
+/* Mobile-first 3-column Board */
+.board-wrapper { width: 100%; }
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px; background: rgba(139, 0, 0, 0.2);
+    border: 2px solid var(--primary-red); border-radius: 12px;
+    padding: 10px; position: relative; width: 100%; box-sizing: border-box;
+}
+
+.square {
+    width: 100%; min-height: 110px;
+    background: var(--board-bg); border: 1px solid var(--primary-red); color: var(--text-dark);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    text-align: center; border-radius: 6px; box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    padding: 4px; box-sizing: border-box;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.square.landed { transform: scale(1.05); box-shadow: 0 0 15px var(--highlight); border-color: var(--highlight); z-index: 10;}
+
+.square span.icon { font-size: 1.2rem; margin-bottom: 2px; }
+.square span.title { font-weight: 800; text-transform: uppercase; color: var(--primary-red); font-size: 0.65rem; margin-bottom: 3px; }
+.square span.desc { font-size: 0.6rem; line-height: 1.1; font-weight: 600; }
+
+/* Image inside the board square */
+.square-img {
+    width: 95%;
+    height: 50px;
+    width: auto;
+    object-fit: fill;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    border: 1px solid var(--highlight);
+}
+
+/* Token styles */
+.token {
+    position: absolute; width: 25px; height: 25px; border-radius: 50%; z-index: 20;
+    transition: transform 0.4s ease-in-out; 
+    box-shadow: 0 0 8px rgba(0,0,0,0.8), inset 0 0 5px rgba(255,255,255,0.8);
+    border: 2px solid white; top: 0; left: 0;
+}
+.token-p1 { background: #00f3ff; }
+.token-p2 { background: #ff00ea; }
+
+/* Sticky Bottom Bar */
+.bottom-bar {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background: rgba(10, 0, 2, 0.95); border-top: 2px solid var(--primary-red);
+    padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+    box-sizing: border-box; z-index: 100; backdrop-filter: blur(5px);
+}
+
+.dice-container { perspective: 800px; width: 60px; height: 60px; }
+.dice-3d {
+    width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.face {
+    position: absolute; width: 60px; height: 60px; background: white; border: 2px solid #ccc;
+    color: var(--primary-red); font-size: 2.5rem; display: flex; justify-content: center; align-items: center; border-radius: 8px;
+}
+.front  { transform: rotateY(0deg) translateZ(30px); }
+.back   { transform: rotateY(180deg) translateZ(30px); }
+.right  { transform: rotateY(90deg) translateZ(30px); }
+.left   { transform: rotateY(-90deg) translateZ(30px); }
+.top    { transform: rotateX(90deg) translateZ(30px); }
+.bottom { transform: rotateX(-90deg) translateZ(30px); }
+
+.controls { display: flex; flex-direction: column; align-items: flex-end; width: 60%; }
+#turn-indicator { margin: 0 0 5px 0; color: #d4af37; font-size: 0.8rem; font-weight: bold; }
+.action-btn {
+    background: linear-gradient(45deg, var(--primary-red), var(--highlight));
+    color: white; border: none; padding: 12px; font-size: 1rem;
+    font-family: 'Cinzel', serif; border-radius: 8px; cursor: pointer; width: 100%; box-shadow: 0 0 10px rgba(255,0,0,0.3);
+}
+.action-btn:disabled { opacity: 0.5; }
+
+/* =========================================
+   RESPONSIVE DESIGN (@MEDIA QUERIES)
+   ========================================= */
+
+/* Tablets & Smaller Laptops (Max Width: 768px) */
+@media screen and (max-width: 768px) {
+    .container {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .glow-text {
+        font-size: 2.2rem;
+    }
+
+    /* Stack the special zones vertically instead of side-by-side */
+    .special-zones-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .special-zone {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Shrink the board and squares slightly */
+    .board {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .square {
+        min-height: 90px;
+    }
+
+    .square span.icon {
+        font-size: 1.5rem;
+    }
+
+    .square span.title {
+        font-size: 0.6rem;
+    }
+
+    .square span.desc {
+        font-size: 0.55rem;
+    }
+}
+
+/* Mobile Phones (Max Width: 480px) */
+@media screen and (max-width: 480px) {
+    .glow-text {
+        font-size: 1.8rem;
+    }
+
+    /* Adjust the Top Panel to fit smaller screens */
+    .top-panel {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .scoreboard-stack {
+        width: 100%;
+        align-items: center;
+    }
+
+    /* Put the dice and roll button side-by-side on mobile */
+    .dice-section {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+    }
+
+    .action-btn-small {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+
+    /* Squeeze the board further for phone screens */
+    .board {
+        gap: 4px;
+        padding: 5px;
+    }
+
+    .square {
+        min-height: 80px;
+        padding: 2px;
+    }
+
+    .square span.icon {
+        font-size: 1.2rem;
+    }
+
+    .square span.title {
+        font-size: 0.55rem;
+    }
+
+    .square span.desc {
+        font-size: 0.5rem;
+    }
+
+    .square-img {
+        height: 35px;
+        margin-bottom: 2px;
+    }
+
+    /* Shrink the tokens so they fit perfectly in the smaller squares */
+    .token {
+        width: 20px;
+        height: 20px;
+        border-width: 1px;
+    }
+}
+
+/* Login Screen Styles */
+.login-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #0a0002; z-index: 1000; display: flex;
+    justify-content: center; align-items: center;
+}
+.login-box {
+    background: #110002; padding: 40px; border: 2px solid var(--highlight);
+    border-radius: 20px; text-align: center; box-shadow: 0 0 30px rgba(255,30,60,0.3);
+    display: flex; flex-direction: column; gap: 15px; width: 90%; max-width: 350px;
+}
+.login-input {
+    background: rgba(139, 0, 0, 0.2); border: 1px solid var(--primary-red);
+    color: white; padding: 12px; border-radius: 8px; font-family: 'Montserrat', sans-serif;
+    font-size: 1rem; outline: none;
+}
+.login-input:focus { border-color: var(--highlight); }
+.error-text { color: var(--highlight); font-size: 0.85rem; margin: 0; font-weight: bold;}
+
+.hidden {
+    display: none !important;
+}

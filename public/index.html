@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Roll-Die</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="login-overlay">
+     <div class="login-box">
+         <h2 class="glow-text">Roll-Die</h2>
+         <p class="subtitle">Who is playing tonight?</p>
+         <select id="user-select" class="login-input">
+             <option value="anhad">Anhad</option>
+             <option value="anjali">Anjali</option>
+         </select>
+         <input type="password" id="password-input" class="login-input" placeholder="Enter Password">
+         <button id="login-btn" class="action-btn">ENTER</button>
+         <p id="login-error" class="error-text hidden">Incorrect Password.</p>
+     </div>
+ </div>
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="glow-text">Roll-Die</h1>
+            <p class="subtitle">Anhad & Anjali</p>
+        </header>
+
+        <div class="scoreboard">
+            <div id="p1-score" class="player active-player">
+                <h3>Anhad</h3>
+            </div>
+            <div id="p2-score" class="player">
+                <h3>Anjali</h3>
+            </div>
+        </div>
+
+        <div class="special-zones-container">
+            <div class="special-zone">
+                <span class="zone-icon">🙈</span>
+                <strong>Blindfold</strong>
+                <p>Do what told or lose 2 turns.</p>
+            </div>
+            <div class="special-zone">
+                <span class="zone-icon">🧊</span>
+                <strong>Ice Challenge</strong>
+                <p>Ice cube on neck for 1 min.</p>
+            </div>
+        </div>
+
+        <div class="board-wrapper">
+            <div id="board" class="board">
+                </div>
+        </div>
+    </div>
+
+    <div class="bottom-bar">
+        <div class="dice-container">
+            <div id="dice" class="dice-3d">
+                <div class="face front">⚀</div>
+                <div class="face back">⚅</div>
+                <div class="face right">⚂</div>
+                <div class="face left">⚃</div>
+                <div class="face top">⚁</div>
+                <div class="face bottom">⚄</div>
+            </div>
+        </div>
+        <div class="controls">
+            <p id="turn-indicator">Anhad's Turn</p>
+            <button id="roll-btn" class="action-btn">ROLL DICE</button>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
